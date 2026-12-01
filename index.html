@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heritage Odyssey: Journey Through Chinese Culture (文化之旅)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #f7f1e3;
+      --parchment-dark: #ebe0c9;
+      --ink: #1e1b18;
+      --palace-red: #9e2a2b;
+      --palace-red-light: #c83e3b;
+      --imperial-gold: #c99a2e;
+      --imperial-gold-light: #e6be5a;
+      --jade: #2b675b;
+      --jade-light: #3d8b7b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--parchment);
+      color: var(--ink);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(201, 154, 46, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(43, 103, 91, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #faf5eb 0%, #efe5d1 100%);
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+    }
+
+    .font-chinese {
+      font-family: 'Noto Serif SC', serif;
+    }
+
+    /* Traditional Scroll & Card Borders */
+    .scroll-panel {
+      background: linear-gradient(145deg, #fffdf8 0%, #f5ebd6 100%);
+      border: 2px solid #d5c39c;
+      box-shadow: 0 12px 32px -8px rgba(30, 27, 24, 0.14), inset 0 0 24px rgba(201, 154, 46, 0.08);
+      position: relative;
+    }
+
+    .scroll-panel::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(158, 42, 43, 0.22);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Traditional Stamp / Seal Effect */
+    .imperial-seal {
+      border: 3px solid var(--palace-red);
+      color: var(--palace-red);
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      box-shadow: inset 0 0 0 1px var(--palace-red);
+      transform: rotate(-4deg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .imperial-seal.unlocked {
+      background: rgba(158, 42, 43, 0.09);
+      animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes stampSlam {
+      0% { transform: scale(2.2) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(0.92) rotate(-3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+    }
+
+    /* Floating Lantern & Ink Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom Game Buttons */
+    .btn-imperial {
+      background: linear-gradient(135deg, var(--palace-red) 0%, #7d1d1e 100%);
+      color: #fff9eb;
+      border: 1px solid #e6be5a;
+      box-shadow: 0 4px 12px rgba(158, 42, 43, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-imperial:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(158, 42, 43, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #b33132 0%, #8c2122 100%);
+    }
+
+    .btn-imperial:active:not(:disabled) {
+      transform: translateY(0px);
+    }
+
+    .btn-jade {
+      background: linear-gradient(135deg, var(--jade) 0%, #1d4a41 100%);
+      color: #f4fbf9;
+      border: 1px solid #7ec4b6;
+      box-shadow: 0 4px 12px rgba(43, 103, 91, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-jade:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(43, 103, 91, 0.38);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d8a735 0%, #b0821c 100%);
+      color: #1e1b18;
+      font-weight: 700;
+      border: 1px solid #f7dc8f;
+      box-shadow: 0 4px 12px rgba(201, 154, 46, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(201, 154, 46, 0.42);
+    }
+
+    /* Calligraphy Canvas Grid */
+    .mi-zi-ge {
+      background-color: #fffdf7;
+      background-image:
+        linear-gradient(to right, rgba(158, 42, 43, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(158, 42, 43, 0.16) 1px, transparent 1px),
+        linear-gradient(45deg, transparent 49.6%, rgba(158, 42, 43, 0.14) 49.8%, rgba(158, 42, 43, 0.14) 50.2%, transparent 50.4%),
+        linear-gradient(-45deg, transparent 49.6%, rgba(158, 42, 43, 0.14) 49.8%, rgba(158, 42, 43, 0.14) 50.2%, transparent 50.4%);
+      background-size: 50% 50%, 50% 50%, 100% 100%, 100% 100%;
+    }
+
+    /* Steam animation for tea */
+    @keyframes steamRise {
+      0% { transform: translateY(0) scaleX(1); opacity: 0.7; }
+      50% { transform: translateY(-14px) scaleX(1.15); opacity: 0.45; }
+      100% { transform: translateY(-28px) scaleX(0.9); opacity: 0; }
+    }
+    .tea-steam {
+      animation: steamRise 2.4s infinite ease-out;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #efe5d1; }
+    ::-webkit-scrollbar-thumb { background: #c5b087; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9e2a2b; }
+  </style>
+</head>
+<body class="selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Ambient Ink & Blossom Particle Canvas -->
+  <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+    <div id="toastInner" class="px-5 py-3 rounded-2xl shadow-xl border border-amber-300 bg-stone-900/95 text-amber-50 font-medium text-sm sm:text-base flex items-center gap-2.5">
+      <span id="toastIcon">🏮</span>
+      <span id="toastText">Welcome to Heritage Odyssey!</span>
+    </div>
+  </div>
+
+  <!-- Main App Wrapper -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col min-h-screen">
+
+    <!-- Top Navigation & Cultural Progress Header -->
+    <header class="scroll-panel rounded-2xl p-3 sm:p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.goHome()">
+        <!-- Traditional Lantern & Scroll Emblem SVG -->
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-red-800 to-red-950 border border-amber-400 flex items-center justify-center shadow-md shrink-0">
+          <svg viewBox="0 0 48 48" class="w-8 h-8">
+            <line x1="24" y1="3" x2="24" y2="9" stroke="#f5d061" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="17" y="8" width="14" height="3" rx="1.5" fill="#e6be5a"/>
+            <ellipse cx="24" cy="24" rx="13" ry="13" fill="#d93829" stroke="#f5d061" stroke-width="1.8"/>
+            <path d="M24 11 C18 16, 18 32, 24 37 M24 11 C30 16, 30 32, 24 37" fill="none" stroke="#f5d061" stroke-width="1.3"/>
+            <rect x="17" y="36" width="14" height="3" rx="1.5" fill="#e6be5a"/>
+            <line x1="21" y1="39" x2="20" y2="45" stroke="#f5d061" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="24" y1="39" x2="24" y2="46" stroke="#f5d061" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="27" y1="39" x2="28" y2="45" stroke="#f5d061" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-base sm:text-xl text-stone-900 tracking-wide">Heritage Odyssey</h1>
+            <span class="font-chinese text-xs sm:text-sm px-2 py-0.5 rounded-md bg-red-900/10 text-red-900 font-bold border border-red-900/20">文化之旅</span>
+          </div>
+          <p class="text-xs text-stone-600 hidden sm:block">Interactive Journey Through Chinese Culture & Wisdom</p>
+        </div>
+      </div>
+
+      <!-- Score, Seals & Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Cultural Wisdom Points -->
+        <div class="px-3 py-1.5 rounded-xl bg-amber-100/90 border border-amber-300 flex items-center gap-2 shadow-sm">
+          <span class="text-base sm:text-lg">📜</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-amber-900/75 font-bold leading-none">Wisdom</div>
+            <div id="wisdomScoreDisplay" class="font-display font-extrabold text-sm sm:text-base text-amber-950 leading-tight">0</div>
+          </div>
+        </div>
+
+        <!-- Seals Collected Pill -->
+        <div class="px-3 py-1.5 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2 shadow-sm">
+          <span class="text-base sm:text-lg">🏮</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-red-900/75 font-bold leading-none">Seals</div>
+            <div id="sealsCountDisplay" class="font-display font-extrabold text-sm sm:text-base text-red-900 leading-tight">0 / 4</div>
+          </div>
+        </div>
+
+        <!-- Cultural Compendium Button -->
+        <button onclick="app.openCompendium()" class="btn-jade px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer" title="Open Cultural Compendium">
+          <span>📖</span>
+          <span class="hidden md:inline">Compendium</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" onclick="soundEngine.toggleMute()" class="p-2.5 rounded-xl bg-stone-200/80 hover:bg-stone-300/80 border border-stone-300 text-stone-800 transition cursor-pointer" title="Toggle Traditional Sound Effects">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Main Stage Container -->
+    <main id="mainStage" class="flex-1 flex flex-col"></main>
+
+    <!-- Footer -->
+    <footer class="mt-6 text-center text-xs text-stone-500 py-2">
+      <span>Heritage Odyssey • Explore Tea Art, Calligraphy, Festivals & Ancient Wisdom</span>
+    </footer>
+  </div>
+
+  <!-- Cultural Compendium & Certificate Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-40 bg-stone-950/65 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modalCard" class="scroll-panel rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl my-auto">
+      <div class="px-5 py-4 border-b border-amber-900/15 flex items-center justify-between bg-amber-50/70">
+        <div class="flex items-center gap-2.5">
+          <span id="modalEmoji" class="text-2xl">📖</span>
+          <h2 id="modalTitle" class="font-display font-bold text-lg sm:text-xl text-stone-900">Cultural Compendium</h2>
+        </div>
+        <button onclick="app.closeModal()" class="w-9 h-9 rounded-full bg-stone-200/80 hover:bg-red-100 text-stone-700 hover:text-red-900 font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+      </div>
+      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. WEB AUDIO API PENTATONIC SOUND SYNTHESIZER (Guzheng & Bamboo Chimes)
+     * ============================================================================
+     */
+    const soundEngine = {
+      ctx: null,
+      muted: false,
+      // Chinese Pentatonic Scale (Gong, Shang, Jue, Zhi, Yu - C4, D4, E4, G4, A4, C5, D5, E5)
+      pentatonic: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25],
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        document.getElementById('soundIcon').textContent = this.muted ? '🔇' : '🔊';
+        if (!this.muted) {
+          this.init();
+          this.playPluck(4);
+        }
+      },
+
+      playPluck(noteIndex = 0, duration = 0.7, volume = 0.14) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const freq = this.pentatonic[noteIndex % this.pentatonic.length];
+
+          const osc = this.ctx.createOscillator();
+          const harmonic = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          harmonic.type = 'sine';
+          harmonic.frequency.setValueAtTime(freq * 2, now);
+
+          const harmGain = this.ctx.createGain();
+          harmGain.gain.setValueAtTime(0.25, now);
+          harmGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.5);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+          osc.connect(gain);
+          harmonic.connect(harmGain);
+          harmGain.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          harmonic.start(now);
+          osc.stop(now + duration);
+          harmonic.stop(now + duration);
+        } catch (e) {
+          // Ignore audio errors on restricted environments
+        }
+      },
+
+      playSuccess() {
+        [0, 2, 3, 5].forEach((idx, i) => {
+          setTimeout(() => this.playPluck(idx, 0.85, 0.14), i * 95);
+        });
+      },
+
+      playChapterComplete() {
+        [0, 2, 4, 5, 7].forEach((idx, i) => {
+          setTimeout(() => this.playPluck(idx, 1.3, 0.16), i * 115);
+        });
+      },
+
+      playError() {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } catch (e) {}
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. CULTURAL DATA & CURRICULUM CONTENT
+     * ============================================================================
+     */
+    const CHAPTERS_META = [
+      {
+        id: 'tea',
+        num: 'I',
+        title: 'The Art of Tea',
+        chinese: '茶道 · Chá Dào',
+        sealChar: '茶韵',
+        color: 'emerald',
+        tagline: 'Master the Gongfu tea ceremony, steep timing, and ancient tea etiquette.',
+        loreTitle: 'Cha Dao (茶道) — Harmony in Every Cup',
+        loreText: 'Tea originated in Southwest China over 4,000 years ago, famously discovered according to legend by Emperor Shennong when wild tea leaves blew into his boiling water. During the Tang Dynasty, Lu Yu wrote "The Classic of Tea" (茶经), elevating tea brewing into a meditative art. Gongfu Cha (功夫茶), meaning "making tea with skill," uses small Yixing clay teapots, high leaf-to-water ratios, and multiple short infusions to awaken the layered aroma and sweetness of Oolong and Pu-erh teas.',
+        loreKeyFacts: [
+          'Six Major Categories: Green (绿茶), White (白茶), Yellow (黄茶), Oolong (乌龙茶), Black/Red (红茶), and Dark/Pu-erh (黑茶).',
+          'Finger-Tap Gratitude (叩指礼): Tapping two bent fingers on the table silently thanks the host for pouring tea—a custom traced to Emperor Qianlong traveling in disguise.',
+          'Longjing (Dragon Well) from Hangzhou is famous for its flat emerald leaves and chestnut aroma.'
+        ]
+      },
+      {
+        id: 'calligraphy',
+        num: 'II',
+        title: 'Calligraphy & Oracle Script',
+        chinese: '书法 · Shū Fǎ',
+        sealChar: '文心',
+        color: 'red',
+        tagline: 'Wield the ink brush and decode 3,000-year-old Oracle Bone pictographs.',
+        loreTitle: 'Shufa & Jiaguwen (书法与甲骨文) — Living Brushstrokes',
+        loreText: 'Chinese writing is one of the world’s oldest continuously used writing systems. Its earliest verified form, Oracle Bone Script (甲骨文, Jiaguwen), was carved onto ox scapulae and turtle plastrons during the Shang Dynasty (c. 1250–1046 BCE) for royal divination. Over millennia, pictographs evolved through Bronze Script, Seal Script, Clerical Script, and Regular Script (楷书), becoming revered as "Calligraphy"—one of the Four Arts of the Chinese Scholar alongside Guqin (music), Weiqi (Go), and Painting.',
+        loreKeyFacts: [
+          'Four Treasures of the Study (文房四宝): Writing Brush (笔), Inkstick (墨), Xuan Paper (纸), and Inkstone (砚).',
+          'Pictographic Origins: Characters like 山 (Mountain), 水 (Water), and 火 (Fire) began as stylized drawings of nature.',
+          'Stroke Order Matters: Traditional characters follow balanced rules—top to bottom, left to right, outside before inside.'
+        ]
+      },
+      {
+        id: 'festivals',
+        num: 'III',
+        title: 'Festivals & Chinese Zodiac',
+        chinese: '民俗 · Mín Sú',
+        sealChar: '岁时',
+        color: 'amber',
+        tagline: 'Solve Lantern Festival riddles, explore seasonal traditions, and spin the Zodiac wheel.',
+        loreTitle: 'Lunar Festivals & Shengxiao (传统节日与生肖)',
+        loreText: 'Traditional Chinese festivals follow the lunisolar calendar, harmonizing human celebrations with agricultural seasons and lunar phases. From the Spring Festival (Lunar New Year) welcoming spring with red couplets and reunion dinners, to the Mid-Autumn Festival celebrating harvest and family unity under the full moon, each holiday preserves poetic legends. Alongside the 12-year Zodiac cycle (Rat through Pig), the Five Elements (Wood, Fire, Earth, Metal, Water) create a 60-year cosmological calendar.',
+        loreKeyFacts: [
+          'Lantern Festival (元宵节): Marks the 15th day of the first lunar month with glowing lanterns, sweet glutinous rice balls (Tangyuan), and riddles (猜灯谜).',
+          'Dragon Boat Festival (端午节): Held on the 5th day of the 5th lunar month to honor patriot-poet Qu Yuan with dragon boat races and bamboo-wrapped Zongzi.',
+          'The 12 Zodiac Animals: Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog, and Pig.'
+        ]
+      },
+      {
+        id: 'inventions',
+        num: 'IV',
+        title: 'Inventions & Ancient Wisdom',
+        chinese: '智源 · Zhì Yuán',
+        sealChar: '博古',
+        color: 'indigo',
+        tagline: 'Discover the Four Great Inventions and unlock timeless Chengyu idioms.',
+        loreTitle: 'Four Great Inventions & Philosophical Heritage (四大发明与哲学)',
+        loreText: 'Ancient Chinese inventors reshaped global civilization through the Four Great Inventions (四大发明): Papermaking, Printing, the Compass, and Gunpowder. Simultaneously, the "Hundred Schools of Thought" flourished during the Spring and Autumn and Warring States periods—most notably Confucianism (emphasizing benevolence 仁, filial piety, and social harmony) and Daoism (teaching alignment with the Dao, simplicity, and balance of Yin and Yang). These stories live on in four-character idioms called Chengyu (成语).',
+        loreKeyFacts: [
+          'Cai Lun (Eastern Han, 105 CE) refined papermaking using tree bark, hemp, and fishing nets; Bi Sheng (Song Dynasty, c. 1040 CE) invented ceramic movable type printing.',
+          'Early magnetic compasses used lodestone spoons (Sinan 司南) pointing south for feng shui and maritime navigation.',
+          'Chengyu (成语) encapsulate historical parables in just four concise characters.'
+        ]
+      }
+    ];
+
+    // Chapter 1 Data: Tea Steps & Quiz
+    const TEA_STEPS = [
+      {
+        id: 'warm',
+        title: '1. Warm the Vessel (温壶烫杯)',
+        instruction: 'Pour hot spring water over the Yixing clay teapot and cups to awaken the clay and preheat the vessels.',
+        actionLabel: 'Pour Hot Water to Warm',
+        teapotState: 'steaming',
+        feedback: 'Wonderful! Warming the teapot ensures the tea leaves release their full fragrance.'
+      },
+      {
+        id: 'leaves',
+        title: '2. Add Oolong Leaves (赏茶投茶)',
+        instruction: 'Place tightly rolled Tieguanyin (Iron Goddess of Mercy) Oolong leaves into the warm teapot.',
+        actionLabel: 'Add Oolong Tea Leaves',
+        teapotState: 'leaves',
+        feedback: 'The rolled emerald pearls unfurl gently in the warm clay chamber.'
+      },
+      {
+        id: 'rinse',
+        title: '3. Awaken / Rinse the Tea (洗茶醒茶)',
+        instruction: 'Pour boiling water over the leaves and immediately pour it out—this first brief rinse cleans and awakens the leaves.',
+        actionLabel: 'Perform Quick Awakening Rinse',
+        teapotState: 'rinsing',
+        feedback: 'The leaves are awakened! In Gongfu tea, the first rinse is poured over tea pets rather than drunk.'
+      },
+      {
+        id: 'steep',
+        title: '4. Precision Steeping (冲泡计时)',
+        instruction: 'Steep the Oolong tea! Stop the infusion when the golden indicator enters the ideal sweet-spot zone (55%–85%).',
+        actionLabel: 'Start / Stop Steeping',
+        teapotState: 'steeping',
+        feedback: 'Exquisite timing! Not bitter, rich with orchid aroma and golden-amber clarity.'
+      },
+      {
+        id: 'serve',
+        title: '5. Serve & Finger-Tap Etiquette (奉茶叩指)',
+        instruction: 'Pour the golden tea evenly into the cups, then tap two fingers on the table to thank your tea master!',
+        actionLabel: 'Tap Two Fingers (叩指礼)',
+        teapotState: 'serving',
+        feedback: 'Kou Zhi Li (叩指礼)! Tapping two bent fingers mimics a bow of gratitude.'
+      }
+    ];
+
+    const TEA_QUESTIONS = [
+      {
+        q: 'Which famous Chinese green tea from Hangzhou is prized for its flat, sword-shaped leaves and roasted chestnut aroma?',
+        options: ['Longjing (Dragon Well)', 'Pu-erh (Fermented Dark Tea)', 'Lapsang Souchong'],
+        correct: 0,
+        explain: 'Longjing (龙井茶) from West Lake, Hangzhou is China’s most celebrated pan-fired green tea.'
+      },
+      {
+        q: 'Why do guests gently tap two fingers on the table when someone pours tea for them in Chinese culture?',
+        options: ['To test if the table is real wood', 'To silently say "thank you" (Kowtow finger tap)', 'To signal the tea is too hot'],
+        correct: 1,
+        explain: 'Legend says Emperor Qianlong poured tea for his disguised guards; they tapped bent fingers on the table so as not to blow his royal cover!'
+      }
+    ];
+
+    // Chapter 2 Data: Calligraphy Characters & Oracle Bone Matching
+    const CALLIGRAPHY_CHARS = [
+      {
+        char: '山',
+        pinyin: 'Shān',
+        meaning: 'Mountain',
+        oracle: 'Three jagged peaks rising from the earth',
+        strokesHint: 'Draw the tall center peak first, then the left valley & peak, then the right peak.'
+      },
+      {
+        char: '水',
+        pinyin: 'Shuǐ',
+        meaning: 'Water / River',
+        oracle: 'A flowing central stream flanked by rippling water droplets',
+        strokesHint: 'Draw the central vertical hook first, then the left and right splashing strokes.'
+      },
+      {
+        char: '火',
+        pinyin: 'Huǒ',
+        meaning: 'Fire / Flame',
+        oracle: 'Leaping tongues of flame rising above burning kindling',
+        strokesHint: 'Start with the two outer sparks, then the tall central leaping flame.'
+      },
+      {
+        char: '和',
+        pinyin: 'Hé',
+        meaning: 'Harmony / Peace',
+        oracle: 'Grain stalk (禾) beside a mouth (口) — everyone having food & harmonious voice',
+        strokesHint: 'Balance the grain radical on the left with the square mouth on the right.'
+      }
+    ];
+
+    const ORACLE_PAIRS = [
+      {
+        id: 'sun',
+        modern: '日',
+        pinyin: 'Rì',
+        meaning: 'Sun / Day',
+        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><circle cx="40" cy="40" r="24" fill="none" stroke="#4a2c18" stroke-width="5"/><circle cx="40" cy="40" r="5" fill="#4a2c18"/></svg>`
+      },
+      {
+        id: 'moon',
+        modern: '月',
+        pinyin: 'Yuè',
+        meaning: 'Moon / Month',
+        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><path d="M48 14 C24 18, 22 62, 48 66 C36 52, 36 28, 48 14 Z" fill="none" stroke="#4a2c18" stroke-width="4.5" stroke-linejoin="round"/><line x1="33" y1="40" x2="41" y2="40" stroke="#4a2c18" stroke-width="4"/></svg>`
+      },
+      {
+        id: 'tree',
+        modern: '木',
+        pinyin: 'Mù',
+        meaning: 'Tree / Wood',
+        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><line x1="40" y1="12" x2="40" y2="68" stroke="#4a2c18" stroke-width="5" stroke-linecap="round"/><path d="M18 24 Q40 36 62 24" fill="none" stroke="#4a2c18" stroke-width="4.5" stroke-linecap="round"/><path d="M18 62 Q40 46 62 62" fill="none" stroke="#4a2c18" stroke-width="4.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'horse',
+        modern: '马',
+        pinyin: 'Mǎ',
+        meaning: 'Horse',
+        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><path d="M26 20 L38 14 L38 30 L58 30 L58 54 M38 30 L34 56 M46 30 L46 56 M24 16 L32 24 M58 34 Q68 42 64 56" fill="none" stroke="#4a2c18" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      }
+    ];
+
+    // Chapter 3 Data: Festivals & Zodiac
+    const FESTIVAL_CHALLENGES = [
+      {
+        type: 'riddle',
+        badge: 'Lantern Festival Riddle · 猜灯谜',
+        prompt: '“Round like a bright full moon, sweet inside with black sesame or red bean, floating like pearls in warm sweet broth.” What traditional Lantern Festival treat am I?',
+        options: [
+          { label: 'Tangyuan (汤圆 · Sweet Glutinous Rice Balls)', correct: true },
+          { label: 'Zongzi (粽子 · Bamboo Sticky Rice Dumplings)', correct: false },
+          { label: 'Jiaozi (饺子 · Crescent Savory Dumplings)', correct: false }
+        ],
+        explanation: 'Tangyuan (汤圆) sounds like "Tuanyuan" (团圆, family reunion), making it the signature dessert of the Lantern Festival!'
+      },
+      {
+        type: 'match',
+        badge: 'Mid-Autumn Festival · 中秋节',
+        prompt: 'Held on the 15th day of the 8th lunar month when the moon is brightest, families gather to admire the moon, share mooncakes, and tell the legend of which celestial figure?',
+        options: [
+          { label: 'Chang’e (嫦娥), the Moon Goddess & the Jade Rabbit', correct: true },
+          { label: 'Qu Yuan (屈原), the Patriotic Poet of Chu', correct: false },
+          { label: 'Nian (年), the Mythical Winter Beast', correct: false }
+        ],
+        explanation: 'Chang’e ascended to the Moon Palace with her companion, the Jade Rabbit (玉兔), inspiring generations of Mid-Autumn poetry.'
+      },
+      {
+        type: 'match',
+        badge: 'Spring Festival · 春节',
+        prompt: 'Why do families hang red banners (Chunlian 春联), light firecrackers, and gift red envelopes (Hongbao 红包) during Lunar New Year?',
+        options: [
+          { label: 'To ward off the mythical beast Nian (年), who feared red, loud noises, and bright light', correct: true },
+          { label: 'To celebrate the summer rice harvest', correct: false },
+          { label: 'To honor ancient astronomer Zhang Heng', correct: false }
+        ],
+        explanation: 'In legend, villagers discovered that the monster Nian was terrified of the color red, crackling bamboo firecrackers, and lanterns—creating lasting New Year traditions!'
+      },
+      {
+        type: 'match',
+        badge: 'Dragon Boat Festival · 端午节',
+        prompt: 'Why are sticky rice parcels wrapped in bamboo leaves (Zongzi 粽子) tossed into rivers and eaten during the Dragon Boat Festival?',
+        options: [
+          { label: 'To protect the spirit of poet Qu Yuan in the Miluo River', correct: true },
+          { label: 'To feed the Jade Emperor’s heavenly horses', correct: false },
+          { label: 'To celebrate the invention of silk weaving', correct: false }
+        ],
+        explanation: 'Villagers raced boats and dropped bamboo-wrapped rice into the Miluo River to keep fish from disturbing the beloved poet Qu Yuan.'
+      }
+    ];
+
+    const ZODIAC_ANIMALS = [
+      { name: 'Rat', zh: '鼠', emoji: '🐀', trait: 'Quick-witted, resourceful, versatile & observant' },
+      { name: 'Ox', zh: '牛', emoji: '🐂', trait: 'Diligent, dependable, strong & determined' },
+      { name: 'Tiger', zh: '虎', emoji: '🐅', trait: 'Brave, confident, competitive & charismatic' },
+      { name: 'Rabbit', zh: '兔', emoji: '🐇', trait: 'Gentle, elegant, compassionate & prudent' },
+      { name: 'Dragon', zh: '龙', emoji: '🐉', trait: 'Ambitious, energetic, noble & visionary' },
+      { name: 'Snake', zh: '蛇', emoji: '🐍', trait: 'Enigmatic, wise, intuitive & graceful' },
+      { name: 'Horse', zh: '马', emoji: '🐎', trait: 'Animated, free-spirited, active & warm-hearted' },
+      { name: 'Goat', zh: '羊', emoji: '🐐', trait: 'Calm, gentle, artistic & sympathetic' },
+      { name: 'Monkey', zh: '猴', emoji: '🐒', trait: 'Sharp, curious, playful & inventive' },
+      { name: 'Rooster', zh: '鸡', emoji: '🐓', trait: 'Observant, hardworking, punctual & courageous' },
+      { name: 'Dog', zh: '狗', emoji: '🐕', trait: 'Loyal, honest, faithful & protective' },
+      { name: 'Pig', zh: '猪', emoji: '🐖', trait: 'Compassionate, generous, diligent & sincere' }
+    ];
+
+    // Chapter 4 Data: Four Great Inventions & Chengyu Idioms
+    const INVENTIONS_DATA = [
+      {
+        id: 'paper',
+        name: 'Papermaking (造纸术)',
+        icon: '📜',
+        era: 'Eastern Han Dynasty (105 CE)',
+        clue: 'Refined by court official Cai Lun using mulberry bark, hemp, and old rags—replacing heavy bamboo slips and costly silk.'
+      },
+      {
+        id: 'printing',
+        name: 'Movable Type Printing (活字印刷)',
+        icon: '🖨️',
+        era: 'Northern Song Dynasty (c. 1040 CE)',
+        clue: 'Invented by artisan Bi Sheng using reusable baked clay characters, dramatically accelerating literacy and book production.'
+      },
+      {
+        id: 'compass',
+        name: 'Magnetic Compass (指南针)',
+        icon: '🧭',
+        era: 'Warring States to Song Dynasty',
+        clue: 'Evolved from the carved lodestone "Sinan" spoon pointing south, enabling Zheng He’s ocean voyages and global navigation.'
+      },
+      {
+        id: 'gunpowder',
+        name: 'Gunpowder (火药)',
+        icon: '🎆',
+        era: 'Tang Dynasty (9th Century)',
+        clue: 'Discovered by Daoist alchemists experimenting with saltpeter, sulfur, and charcoal—leading to celebratory fireworks and rockets.'
+      }
+    ];
+
+    const CHENGYU_DATA = [
+      {
+        idiom: '画蛇添足',
+        pinyin: 'Huà shé tiān zú',
+        literal: 'Draw a snake and add feet to it',
+        meaning: 'Ruining something good by adding unnecessary extras',
+        story: 'In a contest to draw a snake fastest and win a jar of wine, the winner finished early and boastfully drew feet on his snake—losing the prize because snakes have no feet!'
+      },
+      {
+        idiom: '塞翁失马',
+        pinyin: 'Sài wēng shī mǎ',
+        literal: 'The old frontiersman loses his horse',
+        meaning: 'A blessing in disguise; misfortune can turn into good fortune',
+        story: 'A Daoist parable where an old man’s lost horse returns leading a fine steed, and later his son’s broken leg saves him from war conscription.'
+      },
+      {
+        idiom: '水滴石穿',
+        pinyin: 'Shuǐ dī shí chuān',
+        literal: 'Dripping water penetrates stone',
+        meaning: 'Persistent effort overcomes even the hardest obstacles',
+        story: 'Even gentle drops of water falling steadily over time can bore through solid rock—a Confucian & Daoist reminder of perseverance.'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. MAIN GAME APPLICATION STATE & CONTROLLER
+     * ============================================================================
+     */
+    const app = {
+      state: {
+        view: 'hub', // 'hub' | 'tea' | 'calligraphy' | 'festivals' | 'inventions'
+        score: 0,
+        completed: {
+          tea: false,
+          calligraphy: false,
+          festivals: false,
+          inventions: false
+        },
+        // Chapter 1 state
+        tea: {
+          step: 0,
+          steepTimer: null,
+          steepPercent: 0,
+          isSteeping: false,
+          quizIndex: 0,
+          inQuiz: false,
+          quizAnswered: false
+        },
+        // Chapter 2 state
+        calligraphy: {
+          stage: 'brush', // 'brush' | 'oracle'
+          charIndex: 0,
+          hasDrawnEnough: false,
+          strokeCount: 0,
+          oracleMatched: {},
+          selectedOracle: null
+        },
+        // Chapter 3 state
+        festivals: {
+          qIndex: 0,
+          answered: false,
+          zodiacYear: 2000
+        },
+        // Chapter 4 state
+        inventions: {
+          stage: 'inventions', // 'inventions' | 'chengyu'
+          selectedInvention: null,
+          matchedInventions: {},
+          chengyuIndex: 0,
+          chengyuAnswered: false
+        }
+      },
+
+      init() {
+        this.updateHeader();
+        this.render();
+      },
+
+      showToast(text, icon = '🏮') {
+        const banner = document.getElementById('toastBanner');
+        document.getElementById('toastText').textContent = text;
+        document.getElementById('toastIcon').textContent = icon;
+        banner.classList.remove('opacity-0', '-translate-y-4');
+        banner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => {
+          banner.classList.add('opacity-0', '-translate-y-4');
+          banner.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      },
+
+      addScore(points) {
+        this.state.score += points;
+        this.updateHeader();
+      },
+
+      updateHeader() {
+        document.getElementById('wisdomScoreDisplay').textContent = this.state.score;
+        const count = Object.values(this.state.completed).filter(Boolean).length;
+        document.getElementById('sealsCountDisplay').textContent = `${count} / 4`;
+      },
+
+      goHome() {
+        if (this.state.tea.steepTimer) {
+          clearInterval(this.state.tea.steepTimer);
+          this.state.tea.steepTimer = null;
+        }
+        soundEngine.playPluck(2);
+        this.state.view = 'hub';
+        this.render();
+      },
+
+      startChapter(chapterId) {
+        soundEngine.playPluck(4);
+        this.state.view = chapterId;
+
+        if (chapterId === 'tea') {
+          this.state.tea = {
+            step: 0,
+            steepTimer: null,
+            steepPercent: 0,
+            isSteeping: false,
+            quizIndex: 0,
+            inQuiz: false,
+            quizAnswered: false
+          };
+        } else if (chapterId === 'calligraphy') {
+          this.state.calligraphy = {
+            stage: 'brush',
+            charIndex: 0,
+            hasDrawnEnough: false,
+            strokeCount: 0,
+            oracleMatched: {},
+            selectedOracle: null
+          };
+        } else if (chapterId === 'festivals') {
+          this.state.festivals = {
+            qIndex: 0,
+            answered: false,
+            zodiacYear: 2000
+          };
+        } else if (chapterId === 'inventions') {
+          this.state.inventions = {
+            stage: 'inventions',
+            selectedInvention: null,
+            matchedInventions: {},
+            chengyuIndex: 0,
+            chengyuAnswered: false
+          };
+        }
+
+        this.render();
+      },
+
+      completeChapter(chapterId, bonusPoints = 150) {
+        const alreadyDone = this.state.completed[chapterId];
+        this.state.completed[chapterId] = true;
+        if (!alreadyDone) {
+          this.addScore(bonusPoints);
+        } else {
+          this.addScore(40);
+        }
+        this.updateHeader();
+        soundEngine.playChapterComplete();
+
+        const meta = CHAPTERS_META.find(c => c.id === chapterId);
+        this.showToast(`Imperial Seal "${meta.sealChar}" Awarded!`, '💮');
+
+        const allComplete = Object.values(this.state.completed).every(Boolean);
+        this.state.view = 'hub';
+        this.render();
+
+        if (allComplete) {
+          setTimeout(() => this.openGrandCertificate(), 550);
+        }
+      },
+
+      render() {
+        const stage = document.getElementById('mainStage');
+        switch (this.state.view) {
+          case 'tea':
+            stage.innerHTML = this.renderTeaChapter();
+            break;
+          case 'calligraphy':
+            stage.innerHTML = this.renderCalligraphyChapter();
+            if (this.state.calligraphy.stage === 'brush') {
+              setTimeout(() => this.initCalligraphyCanvas(), 30);
+            }
+            break;
+          case 'festivals':
+            stage.innerHTML = this.renderFestivalsChapter();
+            break;
+          case 'inventions':
+            stage.innerHTML = this.renderInventionsChapter();
+            break;
+          default:
+            stage.innerHTML = this.renderHub();
+            break;
+        }
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 0: IMPERIAL HUB & COLLECTOR'S SCROLL
+       * ========================================================================
+       */
+      renderHub() {
+        const completedCount = Object.values(this.state.completed).filter(Boolean).length;
+        const allDone = completedCount === 4;
+
+        return `
+          <div class="space-y-6">
+            <!-- Hero Banner with Ink-Wash Mountain Silhouette SVG -->
+            <section class="scroll-panel rounded-3xl p-5 sm:p-8 overflow-hidden relative">
+              <svg viewBox="0 0 800 180" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-36 opacity-20 pointer-events-none">
+                <path d="M0,180 L0,115 Q90,55 190,105 T390,85 T610,110 T800,65 L800,180 Z" fill="#2b675b"/>
+                <path d="M0,180 L0,135 Q140,80 280,130 T560,95 T800,125 L800,180 Z" fill="#1e1b18"/>
+              </svg>
+
+              <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="max-w-2xl space-y-2.5">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-900/10 border border-red-900/20 text-red-900 text-xs font-bold uppercase tracking-wider">
+                    <span>✨ Interactive Cultural Odyssey</span>
+                  </div>
+                  <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-stone-900 leading-tight">
+                    Journey Through Five Millennia of Chinese Heritage
+                  </h2>
+                  <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+                    Explore four classical realms—brewing Gongfu tea, painting calligraphy strokes, celebrating lunar festivals, and unlocking ancient inventions. Collect all four <strong class="text-red-900">Imperial Seal Stamps</strong> to earn your Grand Scholar Certificate.
+                  </p>
+                </div>
+
+                <!-- Collector's Seal Showcase -->
+                <div class="w-full lg:w-auto bg-amber-50/90 border border-amber-300/80 rounded-2xl p-4 shadow-inner shrink-0">
+                  <div class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2.5 text-center">
+                    Collector's Imperial Seals (${completedCount}/4)
+                  </div>
+                  <div class="grid grid-cols-4 gap-2.5 justify-items-center">
+                    ${CHAPTERS_META.map(ch => {
+                      const unlocked = this.state.completed[ch.id];
+                      return `
+                        <div class="flex flex-col items-center gap-1">
+                          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center text-sm sm:text-base select-none ${
+                            unlocked
+                              ? 'imperial-seal unlocked'
+                              : 'border-2 border-dashed border-stone-300 text-stone-400 bg-stone-100/60'
+                          }">
+                            ${unlocked ? ch.sealChar : '印'}
+                          </div>
+                          <span class="text-[10px] font-semibold text-stone-600">${ch.title.split(' ').pop()}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${allDone ? `
+                    <button onclick="app.openGrandCertificate()" class="mt-3 w-full btn-gold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer">
+                      🏆 View Grand Master Certificate
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </section>
+
+            <!-- Four Cultural Chapters Grid -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              ${CHAPTERS_META.map(ch => {
+                const isDone = this.state.completed[ch.id];
+                const badgeStyles = {
+                  emerald: 'bg-emerald-900/10 text-emerald-900 border-emerald-800/25',
+                  red: 'bg-red-900/10 text-red-900 border-red-800/25',
+                  amber: 'bg-amber-900/10 text-amber-900 border-amber-800/25',
+                  indigo: 'bg-indigo-900/10 text-indigo-900 border-indigo-800/25'
+                }[ch.color];
+
+                return `
+                  <article class="scroll-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                    <div>
+                      <div class="flex items-start justify-between gap-3 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeStyles}">
+                          Chapter ${ch.num} • ${ch.chinese}
+                        </span>
+                        ${isDone
+                          ? `<span class="px-2.5 py-1 rounded-lg bg-red-800 text-amber-100 text-xs font-bold flex items-center gap-1 shadow-xs">💮 Seal Earned</span>`
+                          : `<span class="px-2.5 py-1 rounded-lg bg-stone-200/80 text-stone-600 text-xs font-semibold">Unexplored</span>`
+                        }
+                      </div>
+
+                      <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-900 mb-1.5">${ch.title}</h3>
+                      <p class="text-sm text-stone-700 leading-relaxed mb-5">${ch.tagline}</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-3 border-t border-amber-900/10">
+                      <button onclick="app.openCompendium('${ch.id}')" class="text-xs sm:text-sm font-semibold text-stone-600 hover:text-red-900 underline underline-offset-4 cursor-pointer">
+                        Read Lore Scroll
+                      </button>
+                      <button onclick="app.startChapter('${ch.id}')" class="${isDone ? 'btn-jade' : 'btn-imperial'} px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                        ${isDone ? 'Replay Chapter ↻' : 'Enter Chapter →'}
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </section>
+          </div>
+        `;
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 1: CHAPTER I — THE ART OF TEA (茶道)
+       * ========================================================================
+       */
+      renderTeaChapter() {
+        const t = this.state.tea;
+
+        if (t.inQuiz) {
+          const qObj = TEA_QUESTIONS[t.quizIndex];
+          return `
+            <div class="scroll-panel rounded-3xl p-5 sm:p-8 max-w-3xl mx-auto w-full space-y-6">
+              <div class="flex items-center justify-between border-b border-amber-900/15 pb-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Chapter I • Tea Wisdom Check</span>
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900">Tea Master's Reflection (${t.quizIndex + 1}/${TEA_QUESTIONS.length})</h2>
+                </div>
+                <button onclick="app.goHome()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 cursor-pointer">← Map</button>
+              </div>
+
+              <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-5">
+                <p class="text-base sm:text-lg font-semibold text-stone-900 leading-relaxed">${qObj.q}</p>
+              </div>
+
+              <div class="space-y-3">
+                ${qObj.options.map((opt, idx) => {
+                  let style = 'bg-white hover:bg-emerald-50 border-stone-300 text-stone-800';
+                  if (t.quizAnswered) {
+                    if (idx === qObj.correct) style = 'bg-emerald-100 border-emerald-600 text-emerald-950 font-bold';
+                    else style = 'bg-stone-100 border-stone-200 text-stone-400';
+                  }
+                  return `
+                    <button ${t.quizAnswered ? 'disabled' : ''} onclick="app.answerTeaQuiz(${idx})" class="w-full text-left p-4 rounded-2xl border-2 transition cursor-pointer ${style}">
+                      <span class="inline-block w-7 h-7 rounded-full bg-stone-200/80 text-center leading-7 text-xs font-bold mr-2.5">${String.fromCharCode(65 + idx)}</span>
+                      ${opt}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${t.quizAnswered ? `
+                <div class="p-4 rounded-2xl bg-emerald-900/10 border border-emerald-800/25 text-emerald-950 text-sm">
+                  <strong>Cultural Insight:</strong> ${qObj.explain}
+                </div>
+                <div class="flex justify-end">
+                  <button onclick="app.nextTeaQuiz()" class="btn-imperial px-6 py-3 rounded-xl font-bold text-sm cursor-pointer">
+                    ${t.quizIndex + 1 < TEA_QUESTIONS.length ? 'Next Question →' : 'Claim Tea Seal (茶韵) 💮'}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        const stepData = TEA_STEPS[t.step];
+        const isSteepStep = stepData.id === 'steep';
+        const inSweetSpot = t.steepPercent >= 55 && t.steepPercent <= 85;
+
+        return `
+          <div class="scroll-panel rounded-3xl p-5 sm:p-8 max-w-4xl mx-auto w-full space-y-6">
+            <!-- Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-900/15 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Chapter I • 茶道 Chá Dào</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900">The Gongfu Tea Ceremony</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-xs font-bold">
+                  Step ${t.step + 1} of ${TEA_STEPS.length}
+                </span>
+                <button onclick="app.goHome()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 cursor-pointer">← Map</button>
+              </div>
+            </div>
+
+            <!-- Interactive Tea Table Scene -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <!-- Custom SVG Yixing Clay Teapot & Cups Scene -->
+              <div class="bg-gradient-to-b from-amber-100/70 to-stone-200/70 rounded-3xl p-6 border border-amber-300/70 flex flex-col items-center justify-center relative min-h-[260px]">
+                <svg viewBox="0 0 280 210" class="w-full max-w-[270px] h-auto">
+                  <!-- Bamboo Tea Tray -->
+                  <rect x="20" y="165" width="240" height="22" rx="8" fill="#8c5a2b" stroke="#5c3818" stroke-width="2"/>
+                  <line x1="35" y1="172" x2="245" y2="172" stroke="#b57d43" stroke-width="2" stroke-dasharray="14 6"/>
+
+                  <!-- Rising Steam -->
+                  <g class="tea-steam">
+                    <path d="M115 62 Q108 46 116 32" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M132 58 Q140 42 130 26" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Yixing Purple Clay Teapot -->
+                  <!-- Handle -->
+                  <path d="M72 95 C42 95, 42 142, 74 142" fill="none" stroke="#7c3626" stroke-width="9" stroke-linecap="round"/>
+                  <!-- Spout -->
+                  <path d="M158 130 Q186 122 195 95" fill="none" stroke="#7c3626" stroke-width="9" stroke-linecap="round"/>
+                  <!-- Body -->
+                  <ellipse cx="116" cy="124" rx="48" ry="39" fill="#8f3f2d" stroke="#5c2317" stroke-width="2.5"/>
+                  <!-- Lid -->
+                  <ellipse cx="116" cy="87" rx="28" ry="8" fill="#a34935" stroke="#5c2317" stroke-width="2"/>
+                  <circle cx="116" cy="78" r="6" fill="#7c3626" stroke="#5c2317" stroke-width="2"/>
+                  <!-- Gold Calligraphy Emblem on Pot -->
+                  <text x="116" y="131" text-anchor="middle" fill="#f3d27a" font-size="22" font-family="Noto Serif SC" font-weight="bold">茶</text>
+
+                  <!-- Pouring Stream when serving/rinsing -->
+                  ${(t.step === 2 || t.step === 4) ? `
+                    <path d="M196 97 Q214 118 216 144" fill="none" stroke="${t.step === 4 ? '#d98a1c' : '#93c5fd'}" stroke-width="4" stroke-linecap="round"/>
+                  ` : ''}
+
+                  <!-- Porcelain Aroma Cup -->
+                  <path d="M196 142 L236 142 L231 164 L201 164 Z" fill="#fdfbf7" stroke="#2b675b" stroke-width="2.2"/>
+                  <ellipse cx="216" cy="142" rx="20" ry="4" fill="${t.step >= 4 ? '#e09f3e' : '#e6f4f1'}" stroke="#2b675b" stroke-width="1.5"/>
+                </svg>
+
+                <div class="mt-2 text-xs font-semibold text-stone-600 text-center">
+                  Yixing Zisha Teapot (紫砂壶) & Porcelain Cup
+                </div>
+              </div>
+
+              <!-- Step Instructions & Controls -->
+              <div class="space-y-4">
+                <div class="p-4 sm:p-5 rounded-2xl bg-white/90 border border-amber-900/15 space-y-2 shadow-xs">
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-red-900">${stepData.title}</h3>
+                  <p class="text-sm sm:text-base text-stone-700 leading-relaxed">${stepData.instruction}</p>
+                </div>
+
+                ${isSteepStep ? `
+                  <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 space-y-3">
+                    <div class="flex justify-between text-xs font-bold text-stone-700">
+                      <span>Infusion Strength</span>
+                      <span class="${inSweetSpot ? 'text-emerald-700' : 'text-amber-800'}">
+                        ${t.steepPercent < 55 ? 'Too Light' : inSweetSpot ? '✨ Golden Sweet Spot!' : 'Over-steeped!'}
+                      </span>
+                    </div>
+                    <!-- Visual Steep Progress Bar with Target Zone -->
+                    <div class="w-full h-6 rounded-full bg-stone-200 overflow-hidden relative border border-stone-300">
+                      <!-- Ideal Target Zone (55% to 85%) -->
+                      <div class="absolute top-0 bottom-0 bg-emerald-400/35 border-x-2 border-emerald-600" style="left: 55%; width: 30%;"></div>
+                      <!-- Moving Fill -->
+                      <div id="steepBarFill" class="h-full bg-gradient-to-r from-amber-300 via-amber-500 to-red-700 transition-all duration-75" style="width: ${t.steepPercent}%"></div>
+                    </div>
+                    <p class="text-xs text-stone-600">
+                      ${t.isSteeping ? 'Tap "Stop Steeping" inside the green sweet-spot zone!' : 'Tap "Begin Steeping" to infuse the Oolong leaves.'}
+                    </p>
+                  </div>
+                ` : ''}
+
+                <button onclick="app.handleTeaAction()" class="w-full btn-imperial py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base cursor-pointer">
+                  ${isSteepStep
+                    ? (t.isSteeping ? '⏹ Stop Steeping & Pour!' : '⏱ Begin Steeping')
+                    : stepData.actionLabel}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      handleTeaAction() {
+        const t = this.state.tea;
+        const stepData = TEA_STEPS[t.step];
+
+        if (stepData.id === 'steep') {
+          if (!t.isSteeping) {
+            t.isSteeping = true;
+            t.steepPercent = 0;
+            soundEngine.playPluck(3);
+            this.render();
+            t.steepTimer = setInterval(() => {
+              t.steepPercent += 2.5;
+              const bar = document.getElementById('steepBarFill');
+              if (bar) bar.style.width = `${Math.min(100, t.steepPercent)}%`;
+              if (t.steepPercent >= 100) {
+                clearInterval(t.steepTimer);
+                t.steepTimer = null;
+                t.isSteeping = false;
+                soundEngine.playError();
+                this.showToast('Over-steeped! Try stopping inside the green zone.', '⚠️');
+                t.steepPercent = 0;
+                this.render();
+              }
+            }, 65);
+          } else {
+            clearInterval(t.steepTimer);
+            t.steepTimer = null;
+            t.isSteeping = false;
+            if (t.steepPercent >= 55 && t.steepPercent <= 85) {
+              soundEngine.playSuccess();
+              this.addScore(50);
+              this.showToast(stepData.feedback, '🍵');
+              t.step++;
+              this.render();
+            } else {
+              soundEngine.playError();
+              this.showToast(t.steepPercent < 55 ? 'Too weak! Let it steep a bit longer.' : 'Too bitter! Stop earlier.', '⏱');
+              t.steepPercent = 0;
+              this.render();
+            }
+          }
+          return;
+        }
+
+        // Standard step completion
+        soundEngine.playPluck(t.step + 2);
+        this.addScore(30);
+        this.showToast(stepData.feedback, '🍵');
+
+        if (t.step + 1 < TEA_STEPS.length) {
+          t.step++;
+          this.render();
+        } else {
+          t.inQuiz = true;
+          this.render();
+        }
+      },
+
+      answerTeaQuiz(idx) {
+        const t = this.state.tea;
+        if (t.quizAnswered) return;
+        t.quizAnswered = true;
+        const qObj = TEA_QUESTIONS[t.quizIndex];
+        if (idx === qObj.correct) {
+          soundEngine.playSuccess();
+          this.addScore(60);
+          this.showToast('Correct! +60 Cultural Wisdom', '✨');
+        } else {
+          soundEngine.playError();
+          this.showToast('Not quite—read the cultural insight below!', '📜');
+        }
+        this.render();
+      },
+
+      nextTeaQuiz() {
+        const t = this.state.tea;
+        if (t.quizIndex + 1 < TEA_QUESTIONS.length) {
+          t.quizIndex++;
+          t.quizAnswered = false;
+          this.render();
+        } else {
+          this.completeChapter('tea', 120);
+        }
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 2: CHAPTER II — CALLIGRAPHY & ORACLE BONE SCRIPT (书法与甲骨文)
+       * ========================================================================
+       */
+      renderCalligraphyChapter() {
+        const c = this.state.calligraphy;
+
+        if (c.stage === 'oracle') {
+          const allMatched = Object.keys(c.oracleMatched).length === ORACLE_PAIRS.length;
+          return `
+            <div class="scroll-panel rounded-3xl p-5 sm:p-8 max-w-4xl mx-auto w-full space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-900/15 pb-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-red-900">Chapter II • 甲骨文 Jiǎgǔwén</span>
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900">Decode 3,000-Year-Old Oracle Bone Script</h2>
+                </div>
+                <button onclick="app.goHome()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 cursor-pointer">← Map</button>
+              </div>
+
+              <p class="text-sm text-stone-700">
+                Select an ancient Shang Dynasty <strong>Oracle Bone Pictograph</strong> on the left, then tap its matching <strong>Modern Hanzi Character</strong> on the right.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Oracle Bone Column -->
+                <div class="space-y-3">
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-900">Oracle Bone Carving (甲骨文)</div>
+                  ${ORACLE_PAIRS.map(pair => {
+                    const isMatched = c.oracleMatched[pair.id];
+                    const isSelected = c.selectedOracle === pair.id;
+                    return `
+                      <button ${isMatched ? 'disabled' : ''} onclick="app.selectOracleGlyph('${pair.id}')" class="w-full p-3.5 rounded-2xl border-2 flex items-center gap-4 transition cursor-pointer ${
+                        isMatched
+                          ? 'bg-emerald-50 border-emerald-500 opacity-75'
+                          : isSelected
+                            ? 'bg-amber-200/80 border-red-800 shadow-md scale-[1.01]'
+                            : 'bg-amber-50/90 border-amber-300 hover:border-amber-500'
+                      }">
+                        <div class="w-16 h-16 rounded-xl bg-amber-200/60 border border-amber-400/60 flex items-center justify-center shrink-0">
+                          ${pair.svg}
+                        </div>
+                        <div class="text-left">
+                          <div class="text-xs font-bold text-amber-950 uppercase">Shang Dynasty Artifact</div>
+                          <div class="text-xs text-stone-600">${isMatched ? `Matched: ${pair.modern} (${pair.meaning})` : 'Tap to select pictograph'}</div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Modern Hanzi Column -->
+                <div class="space-y-3">
+                  <div class="text-xs font-bold uppercase tracking-wider text-red-900">Modern Character (现代汉字)</div>
+                  ${[...ORACLE_PAIRS].reverse().map(pair => {
+                    const isMatched = c.oracleMatched[pair.id];
+                    return `
+                      <button ${isMatched ? 'disabled' : ''} onclick="app.matchOracleTarget('${pair.id}')" class="w-full p-3.5 rounded-2xl border-2 flex items-center justify-between transition cursor-pointer ${
+                        isMatched
+                          ? 'bg-emerald-50 border-emerald-500 text-emerald-950'
+                          : 'bg-white border-stone-300 hover:border-red-700 hover:bg-red-50/40'
+                      }">
+                        <div class="flex items-center gap-4">
+                          <span class="font-chinese text-4xl font-black text-stone-900 w-14 text-center">${pair.modern}</span>
+                          <div class="text-left">
+                            <div class="font-bold text-base text-stone-900">${pair.meaning}</div>
+                            <div class="text-xs text-stone-500">Pinyin: ${pair.pinyin}</div>
+                          </div>
+                        </div>
+                        <span class="text-lg">${isMatched ? '✅' : '→'}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              ${allMatched ? `
+                <div class="pt-2 flex justify-end">
+                  <button onclick="app.completeChapter('calligraphy', 130)" class="btn-imperial px-6 py-3 rounded-xl font-bold text-sm cursor-pointer">
+                    Claim Calligraphy Seal (文心) 💮
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        const charObj = CALLIGRAPHY_CHARS[c.charIndex];
+
+        return `
+          <div class="scroll-panel rounded-3xl p-5 sm:p-8 max-w-4xl mx-auto w-full space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-900/15 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-red-900">Chapter II • 书法 Shū Fǎ</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900">Scholar's Brush Studio</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-red-900/10 text-red-900 text-xs font-bold">
+                  Character ${c.charIndex + 1} of ${CALLIGRAPHY_CHARS.length}
+                </span>
+                <button onclick="app.goHome()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 cursor-pointer">← Map</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <!-- Interactive Rice Paper (Xuan Paper) Brush Canvas -->
+              <div class="flex flex-col items-center">
+                <div class="relative w-full max-w-[300px] aspect-square rounded-2xl border-4 border-amber-900/30 shadow-inner overflow-hidden mi-zi-ge">
+                  <!-- Faint Guide Character Watermark -->
+                  <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+                    <span class="font-chinese text-[210px] leading-none text-stone-300/65 font-bold">${charObj.char}</span>
+                  </div>
+                  <canvas id="brushCanvas" class="relative z-10 w-full h-full touch-none cursor-crosshair"></canvas>
+                </div>
+                <div class="flex items-center gap-3 mt-3">
+                  <button onclick="app.clearBrushCanvas()" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-800 cursor-pointer">
+                    🧽 Clear Ink
+                  </button>
+                  <span class="text-xs text-stone-500">Trace over the faint character with mouse or touch</span>
+                </div>
+              </div>
+
+              <!-- Character Meaning & Oracle Insight -->
+              <div class="space-y-4">
+                <div class="p-5 rounded-2xl bg-white/95 border border-amber-900/15 space-y-3">
+                  <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-red-900 text-amber-100 font-chinese text-4xl font-black flex items-center justify-center shadow-md">
+                      ${charObj.char}
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold uppercase tracking-wider text-red-900">Pinyin: ${charObj.pinyin}</div>
+                      <h3 class="font-display text-2xl font-bold text-stone-900">${charObj.meaning}</h3>
+                    </div>
+                  </div>
+                  <div class="text-xs sm:text-sm text-stone-700 bg-amber-50 p-3 rounded-xl border border-amber-200/80">
+                    <strong>Pictographic Origin:</strong> ${charObj.oracle}
+                  </div>
+                  <p class="text-xs text-stone-600">
+                    <strong>Brush Tip:</strong> ${charObj.strokesHint}
+                  </p>
+                </div>
+
+                <button onclick="app.nextCalligraphyChar()" class="w-full btn-imperial py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base cursor-pointer">
+                  ${c.charIndex + 1 < CALLIGRAPHY_CHARS.length ? 'Complete Character & Next →' : 'Proceed to Oracle Bone Deciphering →'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      initCalligraphyCanvas() {
+        const canvas = document.getElementById('brushCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * 2;
+        canvas.height = rect.height * 2;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(2, 2);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        let drawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let lastTime = 0;
+
+        const getPos = (e) => {
+          const r = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: clientX - r.left, y: clientY - r.top };
+        };
+
+        const startDraw = (e) => {
+          e.preventDefault();
+          drawing = true;
+          const pos = getPos(e);
+          lastX = pos.x;
+          lastY = pos.y;
+          lastTime = Date.now();
+          this.state.calligraphy.strokeCount++;
+          soundEngine.playPluck(this.state.calligraphy.strokeCount % 5, 0.35, 0.06);
+        };
+
+        const moveDraw = (e) => {
+          if (!drawing) return;
+          e.preventDefault();
+          const pos = getPos(e);
+          const now = Date.now();
+          const dist = Math.hypot(pos.x - lastX, pos.y - lastY);
+          const dt = Math.max(1, now - lastTime);
+          const speed = dist / dt;
+
+          // Authentic calligraphy brush physics: slower strokes are thicker, faster strokes taper
+          const brushWidth = Math.max(5, Math.min(18, 16 - speed * 5.5));
+
+          ctx.strokeStyle = 'rgba(26, 23, 21, 0.92)';
+          ctx.lineWidth = brushWidth;
+          ctx.beginPath();
+          ctx.moveTo(lastX, lastY);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+
+          lastX = pos.x;
+          lastY = pos.y;
+          lastTime = now;
+          this.state.calligraphy.hasDrawnEnough = true;
+        };
+
+        const endDraw = () => {
+          drawing = false;
+        };
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', endDraw);
+
+        canvas.addEventListener('touchstart', startDraw, { passive: false });
+        canvas.addEventListener('touchmove', moveDraw, { passive: false });
+        canvas.addEventListener('touchend', endDraw);
+      },
+
+      clearBrushCanvas() {
+        const canvas = document.getElementById('brushCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        this.state.calligraphy.hasDrawnEnough = false;
+        soundEngine.playPluck(1);
+      },
+
+      nextCalligraphyChar() {
+        const c = this.state.calligraphy;
+        if (!c.hasDrawnEnough) {
+          this.showToast('Paint the character on the Xuan paper first!', '🖌️');
+          soundEngine.playError();
+          return;
+        }
+        soundEngine.playSuccess();
+        this.addScore(40);
+        if (c.charIndex + 1 < CALLIGRAPHY_CHARS.length) {
+          c.charIndex++;
+          c.hasDrawnEnough = false;
+          this.render();
+        } else {
+          c.stage = 'oracle';
+          this.render();
+        }
+      },
+
+      selectOracleGlyph(id) {
+        this.state.calligraphy.selectedOracle = id;
+        soundEngine.playPluck(2);
+        this.render();
+      },
+
+      matchOracleTarget(targetId) {
+        const c = this.state.calligraphy;
+        if (!c.selectedOracle) {
+          this.showToast('Select an Oracle Bone pictograph on the left first!', '🦴');
+          return;
+        }
+        if (c.selectedOracle === targetId) {
+          c.oracleMatched[targetId] = true;
+          c.selectedOracle = null;
+          soundEngine.playSuccess();
+          this.addScore(45);
+          this.showToast('Ancient Pictograph Decoded! +45 Wisdom', '✨');
+        } else {
+          soundEngine.playError();
+          this.showToast('Look closely at the shape of the pictograph and try again!', '🔍');
+        }
+        this.render();
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 3: CHAPTER III — TRADITIONAL FESTIVALS & CHINESE ZODIAC (民俗与生肖)
+       * ========================================================================
+       */
+      renderFestivalsChapter() {
+        const f = this.state.festivals;
+        const q = FESTIVAL_CHALLENGES[f.qIndex];
+
+        // Calculate Chinese Zodiac & Five Element from chosen birth year
+        const yr = parseInt(f.zodiacYear, 10) || 2000;
+        const zodiacIdx = ((yr - 4) % 12 + 12) % 12;
+        const animal = ZODIAC_ANIMALS[zodiacIdx];
+        const elements = ['Wood (木)', 'Wood (木)', 'Fire (火)', 'Fire (火)', 'Earth (土)', 'Earth (土)', 'Metal (金)', 'Metal (金)', 'Water (水)', 'Water (水)'];
+        const element = elements[((yr - 4) % 10 + 10) % 10];
+
+        return `
+          <div class="scroll-panel rounded-3xl p-5 sm:p-8 max-w-4xl mx-auto w-full space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-900/15 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Chapter III • 传统节日与生肖</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900">Festivals, Lantern Riddles & Zodiac Wheel</h2>
+              </div>
+              <button onclick="app.goHome()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 cursor-pointer">← Map</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Left 7 Cols: Festival Riddles & Traditions -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-red-900/10 text-red-900 text-xs font-bold">${q.badge}</span>
+                  <span class="text-xs font-bold text-stone-500">Challenge ${f.qIndex + 1} / ${FESTIVAL_CHALLENGES.length}</span>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/95 border border-amber-300/80 text-stone-900 text-sm sm:text-base font-medium leading-relaxed shadow-xs">
+                  ${q.prompt}
+                </div>
+
+                <div class="space-y-2.5">
+                  ${q.options.map((opt, idx) => {
+                    let cls = 'bg-white hover:bg-amber-50 border-stone-300 text-stone-800';
+                    if (f.answered) {
+                      if (opt.correct) cls = 'bg-emerald-100 border-emerald-600 text-emerald-950 font-bold';
+                      else cls = 'bg-stone-100 border-stone-200 text-stone-400';
+                    }
+                    return `
+                      <button ${f.answered ? 'disabled' : ''} onclick="app.answerFestival(${idx})" class="w-full text-left p-3.5 rounded-2xl border-2 transition cursor-pointer text-sm ${cls}">
+                        ${opt.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${f.answered ? `
+                  <div class="p-3.5 rounded-2xl bg-amber-900/10 border border-amber-800/20 text-xs sm:text-sm text-stone-800">
+                    <strong>Festival Lore:</strong> ${q.explanation}
+                  </div>
+                  <div class="flex justify-end">
+                    <button onclick="app.nextFestival()" class="btn-imperial px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm cursor-pointer">
+                      ${f.qIndex + 1 < FESTIVAL_CHALLENGES.length ? 'Next Festival Riddle →' : 'Claim Festival Seal (岁时) 💮'}
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Right 5 Cols: Interactive Chinese Zodiac & Five Elements Explorer -->
+              <div class="lg:col-span-5 bg-gradient-to-b from-red-950 to-stone-900 text-amber-50 rounded-3xl p-5 border border-amber-400/50 flex flex-col justify-between shadow-lg">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Interactive Zodiac · 生肖</span>
+                    <span class="text-xs text-amber-200/80">12-Year Cycle</span>
+                  </div>
+
+                  <label class="block text-xs text-amber-100/90 mb-1.5" for="zodiacYearInput">
+                    Enter any birth year (1924–2035) to discover its Zodiac & Element:
+                  </label>
+                  <div class="flex gap-2 mb-4">
+                    <input id="zodiacYearInput" type="number" min="1900" max="2100" value="${yr}" onchange="app.updateZodiacYear(this.value)" oninput="app.updateZodiacYear(this.value)" class="w-full px-3 py-2 rounded-xl bg-stone-800 border border-amber-400/40 text-amber-100 font-bold text-sm focus:outline-none focus:border-amber-300" />
+                  </div>
+
+                  <!-- Zodiac Result Card -->
+                  <div class="p-4 rounded-2xl bg-white/10 border border-amber-300/30 text-center space-y-1.5">
+                    <div class="text-4xl">${animal.emoji}</div>
+                    <div class="font-display text-xl font-bold text-amber-300">
+                      Year of the ${animal.name} (${animal.zh})
+                    </div>
+                    <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-xs font-semibold">
+                      Element: ${element}
+                    </div>
+                    <p class="text-xs text-amber-100/85 pt-1 leading-relaxed">
+                      ${animal.trait}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Mini 12-Animal Quick Selector -->
+                <div class="grid grid-cols-6 gap-1.5 mt-4 pt-3 border-t border-white/10">
+                  ${ZODIAC_ANIMALS.map((z, i) => `
+                    <button onclick="app.updateZodiacYear(${1996 + i})" title="${z.name}" class="p-1.5 rounded-lg text-center transition cursor-pointer ${
+                      i === zodiacIdx ? 'bg-amber-400 text-stone-950 font-bold scale-105' : 'bg-white/5 hover:bg-white/15'
+                    }">
+                      <div class="text-sm">${z.emoji}</div>
+                      <div class="text-[9px]">${z.zh}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      updateZodiacYear(val) {
+        const parsed = parseInt(val, 10);
+        if (!isNaN(parsed) && parsed >= 1900 && parsed <= 2100) {
+          this.state.festivals.zodiacYear = parsed;
+          soundEngine.playPluck(parsed % 8, 0.3, 0.06);
+          this.render();
+        }
+      },
+
+      answerFestival(idx) {
+        const f = this.state.festivals;
+        if (f.answered) return;
+        f.answered = true;
+        const q = FESTIVAL_CHALLENGES[f.qIndex];
+        if (q.options[idx].correct) {
+          soundEngine.playSuccess();
+          this.addScore(55);
+          this.showToast('Brilliant! +55 Cultural Wisdom', '🏮');
+        } else {
+          soundEngine.playError();
+          this.showToast('Check out the festival lore below!', '📜');
+        }
+        this.render();
+      },
+
+      nextFestival() {
+        const f = this.state.festivals;
+        if (f.qIndex + 1 < FESTIVAL_CHALLENGES.length) {
+          f.qIndex++;
+          f.answered = false;
+          this.render();
+        } else {
+          this.completeChapter('festivals', 120);
+        }
+      },
+
+      /**
+       * ========================================================================
+       * VIEW 4: CHAPTER IV — FOUR GREAT INVENTIONS & CHENGYU WISDOM (四大发明与成语)
+       * ========================================================================
+       */
+      renderInventionsChapter() {
+        const inv = this.state.inventions;
+
+        if (inv.stage === 'chengyu') {
+          const item = CHENGYU_DATA[inv.chengyuIndex];
+          // Build shuffled meaning options
+          const options = CHENGYU_DATA.map((c, idx) => ({ meaning: c.meaning, isCorrect: idx === inv.chengyuIndex }));
+
+          return `
+            <div class="scroll-panel rounded-3xl p-5 sm:p-8 max-w-3xl mx-auto w-full space-y-6">
+              <div class="flex items-center justify-between border-b border-amber-900/15 pb-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-900">Chapter IV • 成语智慧 Chéngyǔ</span>
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900">Ancient Idioms & Philosophical Parables (${inv.chengyuIndex + 1}/${CHENGYU_DATA.length})</h2>
+                </div>
+                <button onclick="app.goHome()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 cursor-pointer">← Map</button>
+              </div>
+
+              <!-- Chengyu Scroll Card -->
+              <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 text-center space-y-2 shadow-inner">
+                <div class="text-xs font-bold uppercase tracking-widest text-red-900">${item.pinyin}</div>
+                <div class="font-chinese text-4xl sm:text-5xl font-black text-stone-900 tracking-widest py-1">${item.idiom}</div>
+                <div class="text-sm text-stone-600 italic">Literally: “${item.literal}”</div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-stone-600">Select the true philosophical meaning of this Chengyu:</div>
+                ${options.map((opt, idx) => {
+                  let cls = 'bg-white hover:bg-indigo-50 border-stone-300 text-stone-800';
+                  if (inv.chengyuAnswered) {
+                    if (opt.isCorrect) cls = 'bg-emerald-100 border-emerald-600 text-emerald-950 font-bold';
+                    else cls = 'bg-stone-100 border-stone-200 text-stone-400';
+                  }
+                  return `
+                    <button ${inv.chengyuAnswered ? 'disabled' : ''} onclick="app.answerChengyu(${opt.isCorrect})" class="w-full text-left p-4 rounded-2xl border-2 transition cursor-pointer text-sm ${cls}">
+                      ${opt.meaning}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${inv.chengyuAnswered ? `
+                <div class="p-4 rounded-2xl bg-indigo-900/10 border border-indigo-800/20 text-xs sm:text-sm text-stone-800">
+                  <strong>Origin Parable:</strong> ${item.story}
+                </div>
+                <div class="flex justify-end">
+                  <button onclick="app.nextChengyu()" class="btn-imperial px-6 py-3 rounded-xl font-bold text-sm cursor-pointer">
+                    ${inv.chengyuIndex + 1 < CHENGYU_DATA.length ? 'Next Chengyu →' : 'Claim Wisdom Seal (博古) 💮'}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        const allMatched = Object.keys(inv.matchedInventions).length === INVENTIONS_DATA.length;
+
+        return `
+          <div class="scroll-panel rounded-3xl p-5 sm:p-8 max-w-4xl mx-auto w-full space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-900/15 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-900">Chapter IV • 四大发明 Sì Dà Fāmíng</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-900">The Four Great Inventions Workshop</h2>
+              </div>
+              <button onclick="app.goHome()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 cursor-pointer">← Map</button>
+            </div>
+
+            <p class="text-sm text-stone-700">
+              Tap one of the <strong>Four Great Inventions</strong> on the left, then match it to its historical inventor and impact on the right.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Inventions List -->
+              <div class="space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-950">Great Invention</div>
+                ${INVENTIONS_DATA.map(item => {
+                  const isMatched = inv.matchedInventions[item.id];
+                  const isSelected = inv.selectedInvention === item.id;
+                  return `
+                    <button ${isMatched ? 'disabled' : ''} onclick="app.selectInvention('${item.id}')" class="w-full p-4 rounded-2xl border-2 flex items-center gap-3.5 text-left transition cursor-pointer ${
+                      isMatched
+                        ? 'bg-emerald-50 border-emerald-500 opacity-75'
+                        : isSelected
+                          ? 'bg-indigo-100 border-indigo-700 shadow-md'
+                          : 'bg-white border-stone-300 hover:border-indigo-500'
+                    }">
+                      <span class="text-3xl">${item.icon}</span>
+                      <div>
+                        <div class="font-bold text-stone-900 text-sm sm:text-base">${item.name}</div>
+                        <div class="text-xs text-stone-500">${item.era}</div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Historical Clues List -->
+              <div class="space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-900">Historical Origin & Impact</div>
+                ${[INVENTIONS_DATA[2], INVENTIONS_DATA[0], INVENTIONS_DATA[3], INVENTIONS_DATA[1]].map(item => {
+                  const isMatched = inv.matchedInventions[item.id];
+                  return `
+                    <button ${isMatched ? 'disabled' : ''} onclick="app.matchInventionClue('${item.id}')" class="w-full p-4 rounded-2xl border-2 text-left transition cursor-pointer ${
+                      isMatched
+                        ? 'bg-emerald-50 border-emerald-500 text-emerald-950'
+                        : 'bg-amber-50/80 border-amber-300 hover:border-indigo-600 text-stone-800'
+                    }">
+                      <p class="text-xs sm:text-sm leading-relaxed">${item.clue}</p>
+                      ${isMatched ? `<div class="mt-1.5 text-xs font-bold text-emerald-800">✅ Matched: ${item.name}</div>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${allMatched ? `
+              <div class="flex justify-end pt-2">
+                <button onclick="app.proceedToChengyu()" class="btn-imperial px-6 py-3 rounded-xl font-bold text-sm cursor-pointer">
+                  Continue to Chengyu Wisdom Parables →
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      },
+
+      selectInvention(id) {
+        this.state.inventions.selectedInvention = id;
+        soundEngine.playPluck(3);
+        this.render();
+      },
+
+      matchInventionClue(targetId) {
+        const inv = this.state.inventions;
+        if (!inv.selectedInvention) {
+          this.showToast('Select an invention on the left first!', '🧭');
+          return;
+        }
+        if (inv.selectedInvention === targetId) {
+          inv.matchedInventions[targetId] = true;
+          inv.selectedInvention = null;
+          soundEngine.playSuccess();
+          this.addScore(45);
+          this.showToast('Matched! +45 Cultural Wisdom', '✨');
+        } else {
+          soundEngine.playError();
+          this.showToast('Not a match—read the dynasty & inventor clue carefully!', '📜');
+        }
+        this.render();
+      },
+
+      proceedToChengyu() {
+        soundEngine.playPluck(5);
+        this.state.inventions.stage = 'chengyu';
+        this.render();
+      },
+
+      answerChengyu(isCorrect) {
+        const inv = this.state.inventions;
+        if (inv.chengyuAnswered) return;
+        inv.chengyuAnswered = true;
+        if (isCorrect) {
+          soundEngine.playSuccess();
+          this.addScore(55);
+          this.showToast('Wise choice! +55 Cultural Wisdom', '📜');
+        } else {
+          soundEngine.playError();
+          this.showToast('Read the origin story below to remember this Chengyu!', '💡');
+        }
+        this.render();
+      },
+
+      nextChengyu() {
+        const inv = this.state.inventions;
+        if (inv.chengyuIndex + 1 < CHENGYU_DATA.length) {
+          inv.chengyuIndex++;
+          inv.chengyuAnswered = false;
+          this.render();
+        } else {
+          this.completeChapter('inventions', 130);
+        }
+      },
+
+      /**
+       * ========================================================================
+       * 4. CULTURAL COMPENDIUM & GRAND SCHOLAR CERTIFICATE MODALS
+       * ========================================================================
+       */
+      openCompendium(focusId = null) {
+        soundEngine.playPluck(4);
+        document.getElementById('modalEmoji').textContent = '📖';
+        document.getElementById('modalTitle').textContent = 'Imperial Cultural Compendium (文化宝典)';
+
+        const body = document.getElementById('modalBody');
+        body.innerHTML = CHAPTERS_META.map(ch => {
+          const unlocked = this.state.completed[ch.id];
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl border ${ch.id === focusId ? 'border-red-700 bg-amber-50' : 'border-amber-900/15 bg-white/85'} space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-base sm:text-lg text-stone-900">${ch.loreTitle}</h3>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${unlocked ? 'bg-red-800 text-amber-100' : 'bg-stone-200 text-stone-600'}">
+                  ${unlocked ? `Seal: ${ch.sealChar}` : 'Lore Scroll'}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${ch.loreText}</p>
+              <ul class="space-y-1 pt-1">
+                ${ch.loreKeyFacts.map(fact => `
+                  <li class="text-xs text-stone-700 flex items-start gap-2">
+                    <span class="text-red-800 font-bold">◆</span>
+                    <span>${fact}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `;
+        }).join('');
+
+        const overlay = document.getElementById('modalOverlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      },
+
+      openGrandCertificate() {
+        soundEngine.playChapterComplete();
+        document.getElementById('modalEmoji').textContent = '🏆';
+        document.getElementById('modalTitle').textContent = 'Grand Master Cultural Scroll';
+
+        const score = this.state.score;
+        const rank = score >= 1150
+          ? 'Grand Hanlin Academician (翰林大学士)'
+          : score >= 950
+            ? 'Imperial Cultural Scholar (博学鸿儒)'
+            : 'Cultural Heritage Envoy (文化使者)';
+
+        document.getElementById('modalBody').innerHTML = `
+          <div class="p-6 sm:p-8 rounded-3xl border-4 border-double border-amber-600 bg-gradient-to-b from-amber-50 to-orange-50/70 text-center space-y-5 relative overflow-hidden">
+            <div class="text-xs font-bold uppercase tracking-[0.25em] text-red-900">Certificate of Cultural Mastery</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-stone-900">${rank}</h3>
+            <p class="text-sm text-stone-700 max-w-lg mx-auto leading-relaxed">
+              Having mastered the Gongfu Tea Ceremony, Scholar’s Brush Calligraphy & Oracle Bone Script, Lunar Festivals & Zodiac Wisdom, and the Four Great Inventions, you have earned all four Imperial Seals!
+            </p>
+
+            <!-- Four Earned Seals Row -->
+            <div class="flex justify-center gap-4 py-2">
+              ${CHAPTERS_META.map(ch => `
+                <div class="w-14 h-14 rounded-xl imperial-seal unlocked flex items-center justify-center text-base">
+                  ${ch.sealChar}
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="inline-block px-5 py-2.5 rounded-2xl bg-stone-900 text-amber-300 font-display font-bold text-lg shadow-md">
+              Total Cultural Wisdom: ${score} pts
+            </div>
+
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
+              <button onclick="app.closeModal()" class="btn-jade px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer">
+                Continue Exploring
+              </button>
+              <button onclick="app.resetGame()" class="px-5 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-sm font-bold cursor-pointer">
+                Start New Odyssey ↻
+              </button>
+            </div>
+          </div>
+        `;
+
+        const overlay = document.getElementById('modalOverlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      },
+
+      closeModal() {
+        const overlay = document.getElementById('modalOverlay');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      },
+
+      resetGame() {
+        this.closeModal();
+        this.state.score = 0;
+        this.state.completed = { tea: false, calligraphy: false, festivals: false, inventions: false };
+        this.updateHeader();
+        this.goHome();
+        this.showToast('New journey begun! May wisdom guide your path.', '🏮');
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 5. AMBIENT FLOATING GOLD LEAF & PLUM BLOSSOM PARTICLE CANVAS
+     * ============================================================================
+     */
+    function initAmbientParticles() {
+      const canvas = document.getElementById('ambientCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 22 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 2 + Math.random() * 3.5,
+        vx: -0.25 + Math.random() * 0.5,
+        vy: 0.25 + Math.random() * 0.45,
+        rot: Math.random() * Math.PI * 2,
+        vRot: -0.02 + Math.random() * 0.04,
+        isGold: Math.random() > 0.45
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.y > height + 10) { p.y = -10; p.x = Math.random() * width; }
+          if (p.x > width + 10) p.x = -10;
+          if (p.x < -10) p.x = width + 10;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.isGold ? 'rgba(201, 154, 46, 0.28)' : 'rgba(185, 56, 59, 0.22)';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.75, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // Boot up on window load
+    window.onload = function () {
+      initAmbientParticles();
+      app.init();
+    };
+  </script>
+</body>
+</html>
